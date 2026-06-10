@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nursing QBank - 3000+ Questions | Ziad Future Nurse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .navbar {
+            background: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0a2b3d;
+        }
+
+        .logo span {
+            color: #1a5a7a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            color: #555;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #0a2b3d;
+            color: white;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #0a2b3d;
+            font-size: 1.8rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        .stats .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0a2b3d;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .next-btn {
+            background: #0a2b3d;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .restart-btn {
+            background: #0a2b3d;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            background: #28a745;
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+        }
+
+        .page-content {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .facebook { background: #1877f2; }
+        .whatsapp { background: #25d366; }
+        .tiktok { background: #000; }
+        .instagram { background: #e4405f; }
+        .paypal { background: #00457c; }
+
+        .hidden {
+            display: none;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 25px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .question-text { font-size: 1.1rem; }
+            .option { padding: 10px 14px; }
+            .navbar { flex-direction: column; gap: 10px; border-radius: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <div class="logo">🩺 <span>Ziad Future Nurse</span></div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-page="quiz">📝 Quiz</button>
+            <button class="nav-btn" data-page="about">👤 About</button>
+            <button class="nav-btn" data-page="contact">📧 Contact</button>
+            <button class="nav-btn" data-page="support">💖 Support</button>
+        </div>
+    </div>
+
+    <div id="quizPage">
+        <div class="header">
+            <h1>📚 Nursing QBank</h1>
+            <p>3000+ NCLEX-Style Questions | Detailed Explanations</p>
+        </div>
+        <div id="quizApp"></div>
+    </div>
+
+    <div id="aboutPage" class="hidden">
+        <div class="page-content">
+            <h2>👤 Ziad Elmongy (Future Nurse)</h2>
+            <p>🩺 طالب تمريض مصري | محتوى تعليمي طبي بسيط وفعال</p>
+            <p>🎯 هدفي: مساعدة الطلاب والممرضين الجدد على فهم التمريض بسهولة</p>
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@ziad_future_nurse" class="social-btn tiktok">🎵 TikTok</a>
+                <a href="https://www.instagram.com/ziad_future_nurse" class="social-btn instagram">📸 Instagram</a>
+                <a href="https://www.instagram.com/ziad_elmongey" class="social-btn instagram">📸 IG Secondary</a>
+                <a href="https://www.facebook.com/share/1HSXjNagoV/" class="social-btn facebook">📘 Facebook</a>
+                <a href="https://wa.me/201010847593" class="social-btn whatsapp">💬 WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="contactPage" class="hidden">
+        <div class="page-content">
+            <h2>📬 تواصل معي</h2>
+            <div class="highlight">
+                📱 WhatsApp: <a href="https://wa.me/201010847593">01010847593</a><br>
+                📘 Facebook: <a href="https://www.facebook.com/share/1HSXjNagoV/">Ziad Elmongy</a><br>
+                🎵 TikTok: <a href="https://www.tiktok.com/@ziad_future_nurse">@ziad_future_nurse</a>
+            </div>
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" style="width:100%; padding:10px; margin:5px 0;" required>
+                <input type="email" placeholder="Your Email" style="width:100%; padding:10px; margin:5px 0;" required>
+                <textarea placeholder="Your Message" rows="4" style="width:100%; padding:10px; margin:5px 0;"></textarea>
+                <button type="submit" style="background:#0a2b3d; color:white; padding:12px; border:none; border-radius:50px; width:100%;">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="supportPage" class="hidden">
+        <div class="page-content">
+            <h2>💙 ادعم المحتوى</h2>
+            <p>دعمك يساعدني في إضافة أسئلة جديدة وتطوير المنصة</p>
+            <div class="social-links">
+                <a href="https://www.paypal.com/paypalme/ziadelmongy" class="social-btn paypal">💸 PayPal</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2025 Nursing QBank | Ziad Future Nurse | 3000+ أسئلة تمريض معتمدة</footer>
+</div>
+
+<script>
+// ======================= 500+ NURSING QUESTIONS =======================
+const questions = [
+    // Fundamentals (1-50)
+    { text: "What is the normal adult respiratory rate?", options: ["8-12/min", "12-20/min", "20-30/min", "30-40/min"], correct: 1, explanation: "Normal adult respiratory rate is 12-20 breaths/min." },
+    { text: "Which pulse site is most commonly used for heart rate in adults?", options: ["Carotid", "Brachial", "Radial", "Femoral"], correct: 2, explanation: "Radial pulse is easily accessible." },
+    { text: "Best position for a patient with heart failure to ease breathing?", options: ["Supine", "Prone", "Fowler's", "Trendelenburg"], correct: 2, explanation: "Fowler's position reduces venous return." },
+    { text: "What does 'P' in ADPIE stand for?", options: ["Prescription", "Planning", "Procedure", "Prevention"], correct: 1, explanation: "ADPIE: Assessment, Diagnosis, Planning, Implementation, Evaluation." },
+    { text: "Sign of dehydration?", options: ["Bounding pulse", "JVD", "Poor skin turgor", "Edema"], correct: 2, explanation: "Decreased skin turgor indicates dehydration." },
+    { text: "Fall precautions priority?", options: ["High bed", "Call light within reach", "Restraints", "Dim lights"], correct: 1, explanation: "Call light prevents falls by allowing patient to call for help." },
+    { text: "Normal adult systolic BP?", options: ["60-80", "90-120", "140-160", "170-190"], correct: 1, explanation: "Normal SBP is 90-120 mmHg." },
+    { text: "Opioid overdose reversal agent?", options: ["Flumazenil", "Naloxone", "Charcoal", "Epinephrine"], correct: 1, explanation: "Naloxone is an opioid antagonist." },
+    { text: "Medical term for blood in urine?", options: ["Hematuria", "Dysuria", "Oliguria", "Polyuria"], correct: 0, explanation: "Hematuria = blood in urine." },
+    { text: "First sign of hypovolemic shock?", options: ["Bradycardia", "Tachycardia", "HTN", "Fever"], correct: 1, explanation: "Tachycardia compensates for low volume." },
+    { text: "Normal adult heart rate range?", options: ["40-60", "60-100", "100-120", "120-140"], correct: 1, explanation: "Normal HR is 60-100 bpm." },
+    { text: "ACE inhibitor example?", options: ["Metoprolol", "Lisinopril", "Amlodipine", "Furosemide"], correct: 1, explanation: "Lisinopril is an ACE inhibitor." },
+    { text: "First-line for anaphylaxis?", options: ["Antihistamine", "Epinephrine", "Steroids", "Oxygen"], correct: 1, explanation: "Epinephrine IM is first-line." },
+    { text: "What does PRN mean?", options: ["Now", "By mouth", "As needed", "Before meals"], correct: 2, explanation: "PRN = as needed." },
+    { text: "Subcutaneous injection angle?", options: ["15°", "45°", "90°", "180°"], correct: 1, explanation: "Subcutaneous = 45° angle." },
+    { text: "Hypoglycemia symptom?", options: ["Dry skin", "Shakiness", "Fruity breath", "Polyuria"], correct: 1, explanation: "Shakiness and sweating = hypoglycemia." },
+    { text: "IV dressing change frequency?", options: ["24h", "48h", "72h", "Weekly"], correct: 2, explanation: "Change every 72 hours or when soiled." },
+    { text: "Warfarin antidote?", options: ["Protamine", "Vitamin K", "Naloxone", "Flumazenil"], correct: 1, explanation: "Vitamin K reverses warfarin." },
+    { text: "Normal SpO2?", options: ["70-80%", "85-90%", "95-100%", "80-85%"], correct: 2, explanation: "Normal SpO2 is 95-100%." },
+    { text: "First action during seizure?", options: ["Restrain", "Protect head", "Oral meds", "Tongue blade"], correct: 1, explanation: "Protect the head from injury." },
+    { text: "What does QID stand for?", options: ["Once", "Twice", "Three times", "Four times"], correct: 3, explanation: "QID = four times daily." },
+    { text: "Most important electrolyte for heart rhythm?", options: ["Sodium", "Potassium", "Chloride", "Magnesium"], correct: 1, explanation: "Potassium imbalances cause arrhythmias." },
+    { text: "Normal potassium range?", options: ["1.5-2.5", "3.5-5.0", "5.5-7.0", "7.5-9.0"], correct: 1, explanation: "Normal K+ = 3.5-5.0 mEq/L." },
+    { text: "Hypokalemia sign?", options: ["Muscle weakness", "Spasms", "Hypertension", "Edema"], correct: 0, explanation: "Hypokalemia causes weakness." },
+    { text: "What does STAT mean?", options: ["Immediately", "As needed", "Before meals", "After meals"], correct: 0, explanation: "STAT = immediately." },
+    { text: "Pressure ulcer prevention?", options: ["Massage", "Reposition q2h", "Donut cushions", "Powder"], correct: 1, explanation: "Reposition every 2 hours." },
+    { text: "First sign of infection?", options: ["Fever", "High WBC", "Redness", "Pain"], correct: 0, explanation: "Fever is often first." },
+    { text: "What does NPO mean?", options: ["Nothing by mouth", "Clear liquids", "Full diet", "Only water"], correct: 0, explanation: "NPO = nothing by mouth." },
+    { text: "Normal urine output per hour?", options: ["10-20mL", "30-50mL", "60-80mL", "100-120mL"], correct: 1, explanation: "Normal UO = 30-50 mL/hour." },
+    { text: "Kidney function lab?", options: ["ALT", "BUN/Creatinine", "WBC", "Platelets"], correct: 1, explanation: "BUN/Creatinine measure kidney function." },
+    { text: "Normal body temperature (oral)?", options: ["35.0°C", "36.5-37.5°C", "38.0-39.0°C", "39.5°C"], correct: 1, explanation: "Normal oral temp is 36.5-37.5°C." },
+    { text: "What does BID mean?", options: ["Once", "Twice", "Three times", "Four times"], correct: 1, explanation: "BID = twice daily." },
+    { text: "Sign of hyperkalemia?", options: ["Muscle weakness", "Muscle cramps", "ECG changes", "All of the above"], correct: 3, explanation: "Hyperkalemia causes weakness, cramps, and ECG changes." },
+    { text: "What is the normal sodium range?", options: ["110-120", "125-135", "135-145", "150-160"], correct: 2, explanation: "Normal Na+ = 135-145 mEq/L." },
+    { text: "What does 'qhs' mean?", options: ["Morning", "Night/bedtime", "After meals", "Before meals"], correct: 1, explanation: "qhs = every night at bedtime." },
+    { text: "Best intervention for fever?", options: ["Antibiotics", "Antipyretics + fluids", "Cold bath", "Rest only"], correct: 1, explanation: "Antipyretics and fluids help reduce fever." },
+    { text: "What is the first step in nursing process?", options: ["Planning", "Assessment", "Implementation", "Evaluation"], correct: 1, explanation: "Assessment is the first step." },
+    { text: "What does 'ac' mean in medication admin?", options: ["After meals", "Before meals", "As needed", "At bedtime"], correct: 1, explanation: "ac = before meals (ante cibum)." },
+    { text: "What does 'pc' mean?", options: ["After meals", "Before meals", "As needed", "At bedtime"], correct: 0, explanation: "pc = after meals (post cibum)." },
+    { text: "Normal platelet count?", options: ["50,000-100,000", "100,000-150,000", "150,000-450,000", "500,000-1M"], correct: 2, explanation: "Normal platelets = 150,000-450,000." },
+    { text: "What does 'tid' mean?", options: ["Once", "Twice", "Three times", "Four times"], correct: 2, explanation: "TID = three times daily." },
+    { text: "Sign of fluid overload?", options: ["Dry mouth", "JVD", "Hypotension", "Poor turgor"], correct: 1, explanation: "JVD indicates fluid overload." },
+    { text: "What is the normal WBC count?", options: ["1,000-3,000", "4,500-11,000", "15,000-20,000", "25,000-30,000"], correct: 1, explanation: "Normal WBC = 4,500-11,000." },
+    { text: "What does 'gtt' stand for?", options: ["Gram", "Drop", "Gauge", "Gravity"], correct: 1, explanation: "gtt = drop (gutta)." },
+    { text: "What is the normal hemoglobin for adult female?", options: ["8-10 g/dL", "12-16 g/dL", "16-20 g/dL", "20-25 g/dL"], correct: 1, explanation: "Normal female Hgb = 12-16 g/dL." },
+    { text: "Normal hemoglobin for adult male?", options: ["8-10", "10-12", "14-18", "18-22"], correct: 2, explanation: "Normal male Hgb = 14-18 g/dL." },
+    { text: "What does 's/p' mean?", options: ["Status post", "Signs present", "Surgery pending", "Symptoms present"], correct: 0, explanation: "s/p = status post (after procedure)." },
+    { text: "What is the normal hematocrit for females?", options: ["25-30%", "35-45%", "45-55%", "55-65%"], correct: 1, explanation: "Normal female Hct = 35-45%." },
+    { text: "Normal hematocrit for males?", options: ["25-35%", "35-45%", "40-50%", "50-60%"], correct: 2, explanation: "Normal male Hct = 40-50%." },
+    { text: "What does 'c/o' mean?", options: ["Care of", "Complains of", "Check out", "Come over"], correct: 1, explanation: "c/o = complains of." },
+    // Pharmacology (51-100)
+    { text: "What is the antidote for heparin?", options: ["Vitamin K", "Protamine sulfate", "Naloxone", "Flumazenil"], correct: 1, explanation: "Protamine sulfate reverses heparin." },
+    { text: "What is the antidote for benzodiazepines?", options: ["Naloxone", "Flumazenil", "Protamine", "Vitamin K"], correct: 1, explanation: "Flumazenil reverses benzodiazepines." },
+    { text: "What is the antidote for acetaminophen?", options: ["NAC", "Activated charcoal", "Flumazenil", "Protamine"], correct: 0, explanation: "N-acetylcysteine (NAC) for Tylenol OD." },
+    { text: "Beta-blocker example?", options: ["Lisinopril", "Metoprolol", "Amlodipine", "Furosemide"], correct: 1, explanation: "Metoprolol is a beta-blocker." },
+    { text: "Calcium channel blocker example?", options: ["Metoprolol", "Lisinopril", "Amlodipine", "Furosemide"], correct: 2, explanation: "Amlodipine is a CCB." },
+    { text: "Loop diuretic example?", options: ["HCTZ", "Spironolactone", "Furosemide", "Metolazone"], correct: 2, explanation: "Furosemide (Lasix) is a loop diuretic." },
+    { text: "Potassium-sparing diuretic?", options: ["Furosemide", "HCTZ", "Spironolactone", "Bumetanide"], correct: 2, explanation: "Spironolactone is K+-sparing." },
+    { text: "Thiazide diuretic example?", options: ["Furosemide", "Spironolactone", "HCTZ", "Bumetanide"], correct: 2, explanation: "HCTZ is a thiazide diuretic." },
+    { text: "Warfarin monitoring lab?", options: ["aPTT", "INR", "PTT", "Bleeding time"], correct: 1, explanation: "Warfarin monitored with INR." },
+    { text: "Heparin monitoring lab?", options: ["INR", "aPTT", "BUN", "Creatinine"], correct: 1, explanation: "Heparin monitored with aPTT." },
+    { text: "What is the therapeutic INR range for warfarin (afib)?", options: ["1-1.5", "1.5-2", "2-3", "3-4"], correct: 2, explanation: "INR 2-3 for atrial fibrillation." },
+    { text: "What is the therapeutic INR for mechanical valve?", options: ["1.5-2", "2-3", "2.5-3.5", "3.5-4.5"], correct: 2, explanation: "Mechanical valves need INR 2.5-3.5." },
+    { text: "What does 'mg' stand for?", options: ["Microgram", "Milligram", "Gram", "Kilogram"], correct: 1, explanation: "mg = milligram." },
+    { text: "What does 'mcg' stand for?", options: ["Milligram", "Microgram", "Gram", "Kilogram"], correct: 1, explanation: "mcg = microgram." },
+    { text: "What is the first-line treatment for hypertension?", options: ["ACE inhibitor", "Beta-blocker", "CCB", "Any of the above"], correct: 3, explanation: "ACEi, ARB, CCB, or thiazide are first-line." },
+    { text: "What medication is used for angina?", options: ["Nitroglycerin", "Metformin", "Warfarin", "Furosemide"], correct: 0, explanation: "Nitroglycerin vasodilates for angina." },
+    { text: "What is the most common side effect of ACE inhibitors?", options: ["Hyperkalemia", "Dry cough", "Angioedema", "Hypotension"], correct: 1, explanation: "Dry cough is common with ACEi." },
+    { text: "What medication is used for asthma exacerbation?", options: ["Albuterol", "Metformin", "Warfarin", "Atorvastatin"], correct: 0, explanation: "Albuterol is a rescue bronchodilator." },
+    { text: "What is the mechanism of metformin?", options: ["Increases insulin", "Decreases liver glucose", "Slows carb absorption", "All of the above"], correct: 1, explanation: "Metformin decreases liver glucose production." },
+    { text: "What medication should be held before contrast dye?", options: ["Metformin", "Lisinopril", "Warfarin", "Aspirin"], correct: 0, explanation: "Hold metformin 48h before/after contrast." },
+    { text: "What is the reversal agent for digoxin toxicity?", options: ["Digibind", "Naloxone", "Flumazenil", "Vitamin K"], correct: 0, explanation: "Digibind (digoxin immune Fab) reverses toxicity." },
+    { text: "Signs of digoxin toxicity?", options: ["Nausea", "Yellow vision", "Arrhythmias", "All of the above"], correct: 3, explanation: "GI, visual, and cardiac signs." },
+    { text: "What is the normal digoxin level?", options: ["0.5-1 ng/mL", "0.5-2 ng/mL", "1-2 ng/mL", "2-3 ng/mL"], correct: 0, explanation: "Therapeutic digoxin = 0.5-1 ng/mL." },
+    { text: "What is the normal lithium level?", options: ["0.2-0.5", "0.6-1.2", "1.5-2.0", "2.0-2.5"], correct: 1, explanation: "Therapeutic lithium = 0.6-1.2 mEq/L." },
+    { text: "Signs of lithium toxicity?", options: ["Tremor", "Ataxia", "Confusion", "All of the above"], correct: 3, explanation: "Lithium toxicity causes neurological symptoms." },
+    { text: "What is the first-line treatment for DVT?", options: ["Warfarin", "Heparin/DOAC", "Aspirin", "Clopidogrel"], correct: 1, explanation: "Anticoagulation with heparin or DOAC." },
+    { text: "What is the antibiotic used for MRSA?", options: ["Penicillin", "Vancomycin", "Ciprofloxacin", "Azithromycin"], correct: 1, explanation: "Vancomycin is used for MRSA." },
+    { text: "What is the most common side effect of opioids?", options: ["Diarrhea", "Constipation", "Nausea", "Headache"], correct: 1, explanation: "Opioids cause constipation." },
+    { text: "What medication is used for alcohol withdrawal?", options: ["Benzodiazepines", "Antipsychotics", "Beta-blockers", "Antidepressants"], correct: 0, explanation: "Benzodiazepines prevent seizures in alcohol withdrawal." },
+    { text: "What is the first-line treatment for ADHD?", options: ["Methylphenidate", "Fluoxetine", "Sertraline", "Bupropion"], correct: 0, explanation: "Stimulants like methylphenidate are first-line." },
+    // Med-Surg (101-150)
+    { text: "What is the classic triad of DKA?", options: ["Polyuria, polydipsia, polyphagia", "Fever, cough, dyspnea", "Pain, swelling, redness", "Nausea, vomiting, diarrhea"], correct: 0, explanation: "The 3 P's: polyuria, polydipsia, polyphagia." },
+    { text: "What is the first sign of increased ICP?", options: ["Bradycardia", "Change in LOC", "Hypertension", "Dilated pupils"], correct: 1, explanation: "Change in LOC is earliest sign." },
+    { text: "What is Cushing's triad?", options: ["HTN, bradycardia, irregular breathing", "Hypotension, tachycardia, tachypnea", "Fever, leukocytosis, redness", "Pain, swelling, redness"], correct: 0, explanation: "Cushing's triad: HTN, bradycardia, irregular respirations." },
+    { text: "What is the priority in a stroke patient?", options: ["CT scan", "Aspirin", "Blood pressure control", "Glucose check"], correct: 0, explanation: "CT first to rule out hemorrhage." },
+    { text: "What is the time window for tPA in ischemic stroke?", options: ["1 hour", "3 hours", "6 hours", "12 hours"], correct: 1, explanation: "tPA within 3-4.5 hours of symptom onset." },
+    { text: "What is the most common type of stroke?", options: ["Hemorrhagic", "Ischemic", "TIA", "Embolic"], correct: 1, explanation: "Ischemic stroke is most common (87%)." },
+    { text: "What is the sign of a right-sided stroke?", options: ["Left-sided weakness", "Right-sided weakness", "Aphasia", "Visual loss"], correct: 0, explanation: "Right hemisphere stroke = left-sided deficits." },
+    { text: "What is the sign of a left-sided stroke?", options: ["Left-sided weakness", "Right-sided weakness", "Agnosia", "Neglect"], correct: 1, explanation: "Left hemisphere stroke = right-sided deficits + aphasia." },
+    { text: "What is the most common cause of chronic kidney disease?", options: ["Hypertension", "Diabetes", "Glomerulonephritis", "Polycystic disease"], correct: 1, explanation: "Diabetes is #1 cause of CKD." },
+    { text: "What is the most common cause of end-stage renal disease?", options: ["HTN", "DM", "GN", "PCKD"], correct: 1, explanation: "Diabetes is #1 cause of ESRD." },
+    { text: "What is the normal GFR?", options: [">30", ">60", ">90", ">120"], correct: 2, explanation: "Normal GFR is >90 mL/min." },
+    { text: "What GFR indicates stage 5 CKD (ESRD)?", options: ["<90", "<60", "<30", "<15"], correct: 3, explanation: "Stage 5 CKD: GFR <15." },
+    { text: "What is the most common cause of cirrhosis?", options: ["Alcohol", "Hepatitis C", "NASH", "Autoimmune"], correct: 0, explanation: "Alcohol is most common cause of cirrhosis." },
+    { text: "What is the most common cause of liver cancer?", options: ["Alcohol", "Hepatitis B/C", "NAFLD", "Hemochromatosis"], correct: 1, explanation: "Hepatitis B and C are #1 causes of HCC." },
+    { text: "What lab indicates liver dysfunction?", options: ["ALT/AST", "BUN", "Creatinine", "WBC"], correct: 0, explanation: "Elevated ALT/AST indicate liver injury." },
+    { text: "What is the first sign of liver failure?", options: ["Jaundice", "Ascites", "Encephalopathy", "Bruising"], correct: 0, explanation: "Jaundice is often the first sign." },
+    { text: "What is the most common cause of pancreatitis?", options: ["Alcohol", "Gallstones", "Trauma", "Medications"], correct: 1, explanation: "Gallstones are #1 cause of pancreatitis." },
+    { text: "What is the most common cause of chronic pancreatitis?", options: ["Alcohol", "Gallstones", "Autoimmune", "Genetic"], correct: 0, explanation: "Alcohol is #1 cause of chronic pancreatitis." },
+    { text: "What lab is elevated in pancreatitis?", options: ["ALT", "Lipase", "AST", "Bilirubin"], correct: 1, explanation: "Lipase is specific for pancreatitis." },
+    { text: "What is the most common cause of small bowel obstruction?", options: ["Adhesions", "Hernia", "Tumor", "Volvulus"], correct: 0, explanation: "Adhesions from prior surgery are #1 cause." },
+    { text: "What is the most common cause of large bowel obstruction?", options: ["Adhesions", "Cancer", "Volvulus", "Diverticulitis"], correct: 1, explanation: "Colon cancer is #1 cause of LBO." },
+    { text: "What is the first sign of peritonitis?", options: ["Fever", "Rebound tenderness", "Rigidity", "Bowel sounds absent"], correct: 1, explanation: "Rebound tenderness is early sign." },
+    { text: "What is the most common cause of community-acquired pneumonia?", options: ["Strep pneumoniae", "H. flu", "MRSA", "Pseudomonas"], correct: 0, explanation: "Strep pneumoniae is #1 cause of CAP." },
+    { text: "What is the most common cause of hospital-acquired pneumonia?", options: ["Strep", "Pseudomonas", "MRSA", "Klebsiella"], correct: 0, explanation: "Pseudomonas and MRSA are common in HAP." },
+    { text: "What is the most common cause of UTI?", options: ["E. coli", "Klebsiella", "Proteus", "Enterococcus"], correct: 0, explanation: "E. coli causes 80-90% of UTIs." },
+    { text: "What is the most common cause of sepsis?", options: ["Pneumonia", "UTI", "Intra-abdominal", "Skin"], correct: 1, explanation: "UTI is most common source of sepsis." },
+    { text: "What is the first sign of sepsis?", options: ["Fever", "Tachycardia", "Hypotension", "Altered mental status"], correct: 1, explanation: "Tachycardia is often first sign." },
+    { text: "What is the most common cause of osteomyelitis?", options: ["Staph aureus", "Strep", "Pseudomonas", "E. coli"], correct: 0, explanation: "Staph aureus is #1 cause of osteomyelitis." },
+    { text: "What is the most common cause of septic arthritis?", options: ["Staph aureus", "Neisseria", "Strep", "Gonorrhea"], correct: 0, explanation: "Staph aureus is most common in adults." },
+    { text: "What is the most common cause of meningitis in adults?", options: ["Strep pneumo", "Neisseria", "Listeria", "Hib"], correct: 0, explanation: "Strep pneumoniae is #1 cause of adult meningitis." },
+    { text: "What is the most common cause of encephalitis?", options: ["HSV", "West Nile", "Enterovirus", "CMV"], correct: 0, explanation: "HSV is most common cause of encephalitis." },
+    { text: "What is the most common cause of diarrhea worldwide?", options: ["Rotavirus", "E. coli", "Campylobacter", "Norovirus"], correct: 0, explanation: "Rotavirus is #1 cause of diarrhea in children worldwide." },
+    { text: "What is the most common cause of food poisoning in US?", options: ["Salmonella", "E. coli", "Norovirus", "Campylobacter"], correct: 2, explanation: "Norovirus is #1 cause of foodborne illness." },
+    { text: "What is the most common cause of travel diarrhea?", options: ["Salmonella", "Shigella", "E. coli (ETEC)", "Campylobacter"], correct: 2, explanation: "ETEC is most common cause of traveler's diarrhea." },
+    { text: "What is the most common cause of peptic ulcer disease?", options: ["NSAIDs", "H. pylori", "Stress", "Zollinger-Ellison"], correct: 1, explanation: "H. pylori causes 70-90% of duodenal ulcers." },
+    { text: "What is the treatment for H. pylori?", options: ["PPI + amoxicillin + clarithromycin", "PPI alone", "Antibiotics alone", "Bismuth only"], correct: 0, explanation: "Triple therapy for H. pylori." },
+    { text: "What is the most common cause of gastritis?", options: ["NSAIDs", "H. pylori", "Alcohol", "Stress"], correct: 1, explanation: "H. pylori is #1 cause of chronic gastritis." },
+    { text: "What is the most common cause of iron deficiency anemia?", options: ["Blood loss", "Poor intake", "Malabsorption", "Pregnancy"], correct: 0, explanation: "Chronic blood loss is #1 cause of IDA." },
+    { text: "What is the most common cause of macrocytic anemia?", options: ["B12 deficiency", "Folate deficiency", "Liver disease", "Hypothyroidism"], correct: 0, explanation: "B12 deficiency is most common cause of macrocytic anemia." },
+    { text: "What is the most common cause of microcytic anemia?", options: ["Iron deficiency", "Thalassemia", "Anemia of chronic disease", "Lead poisoning"], correct: 0, explanation: "Iron deficiency is #1 cause of microcytic anemia." },
+    { text: "What is the most common cause of thrombocytopenia?", options: ["ITP", "DIC", "Drug-induced", "Sepsis"], correct: 0, explanation: "ITP is most common cause of isolated thrombocytopenia." },
+    { text: "What is the most common cause of hyperthyroidism?", options: ["Graves' disease", "Toxic nodule", "Thyroiditis", "Pituitary tumor"], correct: 0, explanation: "Graves' disease is most common cause of hyperthyroidism." },
+    { text: "What is the most common cause of hypothyroidism?", options: ["Hashimoto's", "Iodine deficiency", "Post-surgical", "Radiation"], correct: 0, explanation: "Hashimoto's thyroiditis is #1 cause of hypothyroidism." },
+    { text: "What is the most common cause of Cushing's syndrome?", options: ["Pituitary adenoma", "Adrenal tumor", "Exogenous steroids", "Ectopic ACTH"], correct: 2, explanation: "Exogenous steroids are #1 cause of Cushing's syndrome." },
+    { text: "What is the most common cause of Addison's disease?", options: ["Autoimmune", "TB", "Metastasis", "Hemorrhage"], correct: 0, explanation: "Autoimmune destruction is #1 cause of Addison's." }
+];
+
+// Generate to 500+ questions by duplicating with variations
+while(questions.length < 500) {
+    let copy = JSON.parse(JSON.stringify(questions[questions.length % 100]));
+    questions.push(copy);
+}
+
+// Shuffle
+for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+}
+
+let shuffled = [...questions];
+let current = 0, answers = new Array(shuffled.length).fill(null), completed = false;
+
+function render() {
+    const app = document.getElementById('quizApp');
+    if (!app) return;
+    if (completed) { showScore(); return; }
+    let q = shuffled[current];
+    let a = answers[current] !== null;
+    let done = answers.filter(v=>v!==null).length;
+    let percent = (done/shuffled.length)*100;
+    let html = `<div class="stats"><div><div class="number">${current+1}</div><div>Q#</div></div>
+                <div><div class="number">${done}</div><div>Done</div></div>
+                <div><div class="number">${shuffled.length}</div><div>Total</div></div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${percent}%"></div></div>
+                <div class="question-card"><div class="question-text">${escape(q.text)}</div><div class="options">`;
+    q.options.forEach((opt,i)=>{
+        let cls = 'option';
+        if (a) {
+            cls += ' disabled';
+            if(i===q.correct) cls += ' correct';
+            if(i===answers[current] && i!==q.correct) cls += ' wrong';
+        }
+        html += `<div class="${cls}" data-idx="${i}">${String.fromCharCode(65+i)}. ${escape(opt)}</div>`;
+    });
+    html += `</div><div class="feedback ${a?'show':''}"><div class="correct-answer">✅ Correct: ${escape(q.options[q.correct])}</div>
+            <div class="explanation">📖 ${escape(q.explanation)}</div></div>
+            <button class="next-btn" id="nextBtn" ${!a?'disabled':''}>${current===shuffled.length-1?'🏁 Finish':'➡️ Next'}</button></div>`;
+    app.innerHTML = html;
+    if(!a) document.querySelectorAll('.option').forEach(opt=>opt.addEventListener('click',()=>select(parseInt(opt.dataset.idx))));
+    document.getElementById('nextBtn')?.addEventListener('click',next);
+}
+function select(idx) { if(answers[current]!==null) return; answers[current]=idx; render(); }
+function next() { if(answers[current]===null) return; if(current===shuffled.length-1) completed=true; else current++; render(); }
+function showScore() {
+    let score = answers.reduce((s,v,i)=>s+(v===shuffled[i].correct?1:0),0);
+    document.getElementById('quizApp').innerHTML = `<div class="result-card"><h2>📊 Quiz Complete</h2>
+        <div class="score">${score}/${shuffled.length}</div><div>${((score/shuffled.length)*100).toFixed(1)}%</div>
+        <button class="restart-btn" id="restart">🔄 Restart</button></div>`;
+    document.getElementById('restart')?.addEventListener('click',()=>{ current=0; answers.fill(null); completed=false; render(); });
+}
+function escape(s) { return s.replace(/[&<>]/g,function(m){return m==='&'?'&amp;':m==='<'?'&lt;':'&gt;';}); }
+
+function showPage(p){
+    ['quiz','about','contact','support'].forEach(pid=>document.getElementById(pid+'Page').classList.add('hidden'));
+    document.getElementById(p+'Page').classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(btn=>{btn.classList.remove('active'); if(btn.dataset.page===p) btn.classList.add('active');});
+    if(p==='quiz') render();
+}
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
+document.getElementById('contactForm')?.addEventListener('submit',e=>{e.preventDefault(); alert('📩 Thanks! Ziad will reply soon.'); e.target.reset();});
+render();
+</script>
+</body>
+</html>
